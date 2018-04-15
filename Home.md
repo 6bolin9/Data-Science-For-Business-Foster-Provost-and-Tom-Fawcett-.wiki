@@ -46,7 +46,7 @@ The major difference from traditional decision making: the decision is based on 
 # 2. Business Problems and Data Science Solutions
 >A critical skill in data science is the ability to decompose a data-analytics problem into pieces such that each piece matches a known task for which tools are available. Recognizing familiar problems and their solutions avoids wasting time and resources reinventing the wheel. It also allows people to focus attention on more interesting parts of the process that require human involvement—parts that have not been automated, so human creativity and intelligence must come into play.   
 
-## Fundamental Problems
+## Nine Fundamental Problems
 1. **Classification and class probability estimation attempt to predict, for each individual in a population, which of a (small) set of classes this individual belongs to.**
 
 >Usually the classes are mutually exclusive. An example classification question would be: “Among all the customers, which are likely to respond to a given offer?” Two classes could be called will respond and will not respond.  
@@ -75,3 +75,31 @@ The major difference from traditional decision making: the decision is based on 
 >What is the typical cell phone usage of this customer segment? Behavior may not have a simple description; profiling cell phone usage might require a complex description of night and weekend airtime averages, international usage, roaming charges, text minutes, and so on. Behavior can be described generally over an entire population, or down to the level of small groups or even individuals.
 
 Profiling is often used to establish behavioral norms for anomaly detection applications such as fraud detection and monitoring for intrusions to computer systems (such as someone breaking into your iTunes account). For example, if we know what kind of purchases a person typically makes on a credit card, we can determine whether a new charge on the card fits that profile or not. We can use the degree of the mismatch as a suspicion score and issue an alarm if it is too high.
+
+7. **Link prediction attempts to predict connections between data items, usually by suggesting that a link should exist and possibly also estimating the strength of the link**. Link prediction is common in social networking systems(friends recommendations), and prediction can also estimate the strength of a link. 
+>For recommending movies to customers, one can think of a graph between customers and the movies they’ve watched or rated. Within the graph, we search for links that do not exist between customers and movies, but that we predict should exist and should be strong. These links form the basis for recommendations.
+
+8. **Data reduction: take a large set of data and replace it with a smaller set of data that contains much of the important information in the larger set**. The smaller dataset may be easier to deal with or to process and may better reveal the information. 
+>A massive dataset on consumer movie-viewing preferences may be reduced to a much smaller dataset revealing the consumer taste preferences that are latent in the viewing data (for example, viewer genre preferences).What is important is the trade-off for improved insight.
+
+9. **Causal modeling attempts to help us understand what events or actions actually influence others**. 
+>For example, consider that we use predictive modeling to target advertisements to consumers, and we observe that indeed the targeted consumers purchase at a higher rate subsequent to having been targeted. **Was this because the advertisements influenced the consumers to purchase? Or did the predictive models simply do a good job of identifying those consumers who would have purchased anyway**?
+
+>Techniques for causal modeling: randomized controlled experiments (e.g., so-called “A/B tests”), as well as sophisticated methods for drawing causal conclusions from observational data. 
+
+Both experimental and observational methods for causal modeling generally can be viewed as “**counterfactual**” analysis: try to **understand what would be the difference between the situations—which cannot both happen—where the “treatment” event (e.g., showing an advertisement to a particular individual) were to happen, and were not to happen**. 
+
+It's very important to weigh the trade-off of **increasing investment to reduce the assumptions made**, versus **deciding that the conclusions are good enough given the assumptions**. 
+
+### Nine Typical Problems and Supervised & Unsupervised methods 
+**Classification, regression, and causal modeling generally are solved with supervised methods. Similarity matching, link prediction, and data reduction could be either. Clustering, co-occurrence grouping, and profiling generally are unsupervised**. Two main subclasses of supervised data mining, classification and regression, are distinguished by the type of target. For business applications, we often want a numerical prediction over a categorical target. 
+>In the churn example, a basic yes/no prediction of whether a customer is likely to continue to subscribe to the service may not be sufficient; we want to **model the probability that the customer will continue**. This is still considered classification modeling rather than regression because **the underlying target is categorical**. Where necessary for clarity, this is called “**class probability estimation.**”
+
+## Data Mining VS Its Results
+In the churn example, consider the deployment scenario in which the results will be used. We want to use the model to predict which of our customers will leave. Assume that data mining has created a class probability estimation model M. 
+- Use of Data mining results: the model is applied to a new, unseen case and it generates a probability estimate for it.
+- Data Mining: The data mining produces the model M from some other, often historical, data.
+**Cross Industry Standard Process for Data Mining (CRISP-DM; Shearer, 2000)**
+
+
+
