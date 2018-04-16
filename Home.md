@@ -1,6 +1,7 @@
 Welcome to the Data-Science-For-Business-Foster-Provost-and-Tom-Fawcett- wiki!
 
 Summary and Notes of general principles in data science. 
+
 Fundamental concepts are applied to business problems or to think data-analytically. Thinking data-analytically is aided by conceptual frameworks discussed throughout the book. 
 
 # 1. Data-Analytic Thinking
@@ -98,8 +99,64 @@ It's very important to weigh the trade-off of **increasing investment to reduce 
 ## Data Mining VS Its Results
 In the churn example, consider the deployment scenario in which the results will be used. We want to use the model to predict which of our customers will leave. Assume that data mining has created a class probability estimation model M. 
 - Use of Data mining results: the model is applied to a new, unseen case and it generates a probability estimate for it.
-- Data Mining: The data mining produces the model M from some other, often historical, data.
+- Data Mining: The data mining produces the model M from some other, often historical, data.  
 **Cross Industry Standard Process for Data Mining (CRISP-DM; Shearer, 2000)**
+![](https://www.safaribooksonline.com/library/view/data-science-for/9781449374273/httpatomoreillycomsourceoreillyimages1751010.png.jpg)
+Going through the process once without having solved the problem is, generally speaking, not a failure. Often the entire process is an exploration of the data, and after the first iteration, the data science team knows much more. The next iteration can be much more well-informed.  
+
+- (1)BUSINESS UNDERSTANDING:  
+this stage represents a part of the craft where the analysts’ creativity plays a large role.  
+**How to cast the business problem as one or more data science problems is important. High-level knowledge of the fundamentals helps creative business analysts see novel formulations**.  
+Think carefully about the use scenario. **What exactly do we want to do? How exactly would we do it? What parts of this use scenario constitute possible data mining models? We will begin with a simplified view of the use scenario, but as we go forward we will loop back and realize that often the use scenario must be adjusted to better reflect the actual business need**.
+
+- (2)DATA UNDERSTANDING:  
+Historical data often are collected for purposes unrelated to the current business problem, or for no explicit purpose at all. A customer database, a transaction database, and a marketing response database contain different information, may cover different intersecting populations, and may have varying degrees of reliability. A crucial part is estimating the costs and benefits of each data source and deciding whether further investment is merited.  
+>Customer records and product identifiers are notoriously variable and noisy. Cleaning and matching customer records to ensure only one record per customer is itself a complicated analytics problem (Hernández & Stolfo, 1995; Elmagarmid, Ipeirotis, & Verykios, 2007).  
+we need to dig beneath the surface to uncover the **structure of the business problem and the data that are available**, and then **match them to one or more data mining tasks** for which we may have substantial science and technology to apply.
+
+- (3) DATA PREPARATION:  
+**Typical examples of data preparation are converting data to tabular format, removing or inferring missing values, and converting data to different types**. **Numerical values must often be normalized or scaled so that they are comparable**. (chapter 3).  
+One very general and important concern during data preparation is to beware of “leaks” (Kaufman et al. 2012). **A leak is a situation where a variable collected in historical data gives information on the target variable—information that appears in historical data but is not actually available when the decision has to be made**.  
+>As another illustrative example, consider predicting whether a customer will be a “big spender”; knowing the categories of the items purchased (or worse, the amount of tax paid) are very predictive but are not known at decision-making time (Kohavi & Parekh, 2003).  
+**Leakage must be considered carefully during data preparation because data preparation typically is performed after the fact—from historical data**.(chapter 14).  
+
+- (4) Modeling: the primary place where data mining techniques are applied to the data. This is the part of the craft where the most science and technology can be brought to bear.  
+- (5) EVALUATION: If we look hard enough at any dataset we will find patterns, but they may not survive careful scrutiny.  
+**It is possible to deploy results immediately after data mining but this is inadvisable; it is usually far easier, cheaper, quicker, and safer to test a model first in a controlled laboratory setting.**. 
+Quantitative assessment: Whether the model is going to do more good than harm, and especially that the model is unlikely to make catastrophic mistakes. Qualitative assessment: think about the comprehensibility of the model to stakeholders. Often there is only limited access to the deployment environment so making a comprehensive evaluation “in production” is difficult.  
+Additionally, the output of the model is critically dependent on the input data; input data can change in format and in substance, often without any alerting of the data science team.   
+- (6) DEPLOYMENT
+
+### SOFTWARE SKILLS VERSUS ANALYTICS SKILLS
+In software engineering, the ability to **write efficient, high-quality code from requirements may be paramount**. Team members may be evaluated using software metrics such as the amount of code written or number of bug tickets closed. 
+**it’s more important for individuals to be able to formulate problems well, to prototype solutions quickly, to make reasonable assumptions in the face of ill-structured problems, to design experiments that represent good investments, and to analyze results**.
+
+
+## Analytic techniques VS Data Mining
+**The main difference is that data mining focuses on the automated search for knowledge, patterns, or regularities from data. Recognize what sort of analytic technique is appropriate for addressing a particular problem**.
+- STATISTICS:  
+  - To dig deeper, calculate **summary statistics**, the basic building blocks of much data science theory and practice, conditionally on one or more subsets of the population.   
+(“Does the churn rate differ between male and female customers?” and “What about high-income customers in the Northeast”). Summary statistics should be chosen with close attention to the business problem to be solved, and also with attention to the distribution of the data they are summarizing.(mean is not as appropriate as median since data is highly skewed).
+  - **The field of Statistics**: provides us with a huge amount of knowledge that underlies analytics, and can be thought of as a component of the larger field of Data Science. Many of the techniques for extracting models or patterns from data have their roots in Statistics.  
+- DATABASE QUERYING:  
+  - “Who are the most profitable customers in the Northeast?” The analyst may then run the query to retrieve a list of the most profitable customers, possibly ranked by profitability. This activity differs fundamentally from data mining in that there is no discovery of patterns or models. OLAP provides an easy-to-use GUI to query large data collections, for the purpose of facilitating data exploration. The idea of “on-line” processing is that it is done in real-time, so analysts and decision makers can find answers to their queries quickly and efficiently. Unlike the “ad hoc” querying enabled by tools like SQL, for OLAP the dimensions of analysis must be pre-programmed into the OLAP system.
+
+- DATA WAREHOUSING:  
+  - Data warehouses collect and coalesce data from across an enterprise, often from multiple transaction-processing systems, each with its own database. It is not always necessary, as most data mining does not access a data warehouse, but firms that decide to invest in data warehouses often can apply data mining more broadly and more deeply in the organization.
+>For example, if a data warehouse integrates records from sales and billing as well as from human resources, it can be used to find characteristic patterns of effective salespeople.  
+
+- Regression Analysis: is widely applied in the field of statistics and also in other fields founded on econometric analysis
+  - Explanatory modeling versus predictive modeling: realize that there is considerable overlap in the techniques used, but that the lessons learned from explanatory modeling do not all apply to predictive modeling. So a reader with some background in regression analysis may encounter new and even seemingly contradictory lessons.
+
+- MACHINE LEARNING AND DATA MINING:  
+**The collection of methods for extracting (predictive) models from data, now known as machine learning methods, were developed in several fields contemporaneously, most notably Machine Learning, Applied Statistics, and Pattern Recognition **.  
+>As machine learning methods were deployed broadly, the scientific disciplines of Machine Learning, Applied Statistics, and Pattern Recognition developed close ties, and the separation between the fields has blurred.
+  - Data Mining (or KDD: Knowledge Discovery and Data Mining) and Machine Learning: Machine Learning is concerned with many types of **performance improvement**, it includes subfields such as robotics and computer vision that are not part of KDD. It also is concerned with issues of agency and cognition which are not concerns of Data Mining. **KDD focused on concerns raised by examining real-world applications, and a decade and a half later the KDD community remains more concerned with applications than Machine Learning is**. **KDD also tends to be more concerned with the entire process of data analytics: data preparation, model learning, evaluation, and so on**.  
+
+**Data mining differs from and is complementary to, important supporting technologies such as statistical hypothesis testing and database querying**.
+
+
+
 
 
 
